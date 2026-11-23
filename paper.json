@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24409070",
     "current_version": 3,
-    "doi": null,
+    "doi": "10.5281/zenodo.24409071",
     "lean_source": {
       "revision": "b0f7c01b01511ea00428c1b6edad5dd2b372eaf8",
       "url": "https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMinimum.lean"
