@@ -1,0 +1,40 @@
+{
+  "generated_paths": [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "README.md",
+    "formalization/nodes.json",
+    "manuscript/README.md",
+    "manuscript/checks.json",
+    "manuscript/coverage.json",
+    "manuscript/metadata.json",
+    "manuscript/note.tex",
+    "manuscript/source-manifest.json",
+    "manuscript/verify.py",
+    "paper.json",
+    "paper.pdf",
+    "source.archive"
+  ],
+  "generator_version": "0.1.0",
+  "sha256": {
+    "CHANGELOG.md": "6175d1b5c341d1c7f4d6ab739d83be16a053349b0a1d452e37417b15cbda21a3",
+    "CITATION.cff": "34fedfc21f77bb73cc04671f347053d021db89576ed8bd91adecf74c0707373a",
+    "CONTRIBUTING.md": "fafd66e63160b2a88f433af56d2af2b0f7bf6ed2fd417d46b54446ce07c627ff",
+    "LICENSES/CC-BY-4.0.txt": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+    "README.md": "4aa5d719a7066b8e9654d77ffe945d513a0fc8a34ad79f1943f622af637cff02",
+    "formalization/nodes.json": "56255fbc392f53987d576f27e240ed37e7dd89708190754ea847aab782eceff4",
+    "manuscript/README.md": "3b0f216fc5cde7c5f51c730186f806ef46943b3e04f4e872359b581e9182e85e",
+    "manuscript/checks.json": "52a0ae81446e5a9b880616b1ea548d9183165175703da015ee819565641bd1e9",
+    "manuscript/coverage.json": "634fdd1dadd0fef4f1d3d778ce9a9ad0ebd0e88763fac04dad8703a1cb73bb3d",
+    "manuscript/metadata.json": "6f45487116d762746ea78e0ca43d0f367e787029c60bbb41c9339eb0e6bab6ac",
+    "manuscript/note.tex": "2214e96c105ba644bfb20f29eb53d928b678e1dcaeabbca4d0011ac5420b148e",
+    "manuscript/source-manifest.json": "ed5154d5c263a6c1da1c413f7d3e7a68b34a0f66f9c76d70f6630152361acea1",
+    "manuscript/verify.py": "bf55d32f7e7aceb4422acdfdb7a48a40d5c783edf252293299004f87775171c9",
+    "paper.json": "429e61e1c3de7d280c1c82c96b3926a7774625ffbd1a0d2b098e67e8e41a120f",
+    "paper.pdf": "7eeac7e48b4ca318487cea6dcce6f8cbc1461c2d398cef819cb198505c64867c",
+    "source.archive": "91b57bc9e70f18b7d4709f51d41be2f2d0d9ea14617368109fb8572bb75a4ab0"
+  },
+  "snapshot_identity": "7bc78ae11a08057e4fba987990d2e39b97116ac6c89a50040502efe751fbb9a5"
+}

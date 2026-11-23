@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "note_id": "oeis-a401248-first-two-dense-divisor-block-minimum",
+  "statement_scopes": {
+    "prior_endpoint_minima": "Xausa and Claude AI, Minimal 2-dense sublists of divisors: A401248 and A401249 (October 28, 2026), Theorem 2 and Corollary 7, prove the endpoint minima for every real threshold K >= 2 and the odd-divisor counterpart. The present note adds the complete-fibre partition and divisibility, with a written proof for every real t >= 1.",
+    "first_block_minimum": "The pinned declaration TwoDenseDivisorBlockMinimum.result states the first-block inequality for every positive integer. Theorem 2 supplies an alternative written proof and extends the statement to all real t >= 1.",
+    "dense_factor_lower_bound": "The pinned declarations block_card_ge_of_dense_factor and first_block_min_of_dense_factor give the lower bound and its first-block specialization under positive coprime dense/rough factor hypotheses.",
+    "palindrome": "The pinned declarations TwoDenseDivisorBlocksPalindrome.row_palindrome and row_sum state symmetry and the sum of block lengths. Theorem 2 proves the symmetry for every real t >= 1.",
+    "real_threshold_and_divisibility": "Theorem 2 gives a complete written proof that every block is a disjoint union of complete scaled copies of D(u); every length is divisible by tau(u), and both endpoint lengths equal tau(u), for every positive n and real t >= 1.",
+    "last_index": "A237271 is identified by Hoft's geometric correspondence (2025; linked 2026) and the published divisor-pair characterization; the block-count equality is also credited to Google DeepMind (2026).",
+    "odd_endpoints": "Dividing the endpoint inequalities by nu_2(n)+1 proves both A401249 formula conjectures.",
+    "binary_fibre_identities": "Section 3 gives the row, minimum, maximum and sum identities by partition into binary fibres, crediting Rungta's 2026 proofs.",
+    "finite_checks": "All n from 1 through 10000, at thresholds 1, 3/2, 2, 5/2, 3 and 5; exact integer arithmetic.",
+    "weighted_sums": "Corollary 3 proves weighted fibre factorization for every nonnegative integer power, the first weighted minimum, gcd of block lengths and the block-count bound.",
+    "block_starts": "Corollary 4 proves A379288's retained-odd-divisor characterization and the endpoint odd-count formula. The initial 1 is explicitly included in the block-start count.",
+    "strictly_close_divisors": "Corollary 5 proves A379288 Comments Conjecture 4: n has divisors a < b < 2a if and only if its number of odd divisors exceeds its block count.",
+    "parity": "Corollary 6 gives a written proof for every real t >= 1: the number of blocks is odd exactly when a divisor a satisfies a <= n/a <= ta. The square and hexagonal specializations credit Kenta Kitamura (2026).",
+    "not_covered": "A384225's identification with geometric triangle A280940, A401249's geometric subpart interpretation, and A237271's Carmichael-number observation are outside the proof scope."
+  },
+  "scientific_sources": [
+    "https://oeis.org/A401248/a401248.pdf",
+    "https://oeis.org/history?seq=A401248",
+    "https://oeis.org/A401248",
+    "https://oeis.org/A384222",
+    "https://oeis.org/A237271",
+    "https://oeis.org/A400194",
+    "https://oeis.org/A384225",
+    "https://oeis.org/A401249",
+    "https://oeis.org/A400195",
+    "https://oeis.org/A384149/a384149.pdf",
+    "https://oeis.org/A280940",
+    "https://arxiv.org/abs/1405.2585v3",
+    "https://doi.org/10.1093/qmath/hav006",
+    "https://doi.org/10.24033/asens.1502"
+  ]
+}

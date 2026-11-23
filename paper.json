@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 91616,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "7eeac7e48b4ca318487cea6dcce6f8cbc1461c2d398cef819cb198505c64867c",
+      "sha256": "7eeac7e48b4ca318487cea6dcce6f8cbc1461c2d398cef819cb198505c64867c"
+    },
+    "source": {
+      "bytes": 17834,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "91b57bc9e70f18b7d4709f51d41be2f2d0d9ea14617368109fb8572bb75a4ab0",
+      "sha256": "91b57bc9e70f18b7d4709f51d41be2f2d0d9ea14617368109fb8572bb75a4ab0"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Omar E. Pol's OEIS A401248 (Formulas, Conjectures 1 and 2, October 28, 2026), we extend the endpoint-minimum theorem of Xausa and Claude AI (October 28, 2026) to complete dense-factor fibres, strengthening Hriday Rungta's divisor-block identities (2026). For every real t >= 1 and positive integer n, let u be the largest divisor of n whose consecutive divisors have ratio at most t. Each maximal t-dense block of divisors of n is a disjoint union of complete copies of D(u), scaled by divisors of n/u. Thus every block length is a positive multiple of tau(u), and the first and last lengths equal tau(u). The proof uses the classical dense/rough divisor decomposition and an elementary argument that a dense copy cannot cross a block boundary.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "lean_source": {
+      "revision": "b0f7c01b01511ea00428c1b6edad5dd2b372eaf8",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMinimum.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 91616,
+      "sha256": "7eeac7e48b4ca318487cea6dcce6f8cbc1461c2d398cef819cb198505c64867c",
+      "url": "/api/v1/collected-papers/oeis-a401248-first-two-dense-divisor-block-minimum/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-23T01:02:41.326004386Z",
+    "record": "oeis-a401248-first-two-dense-divisor-block-minimum",
+    "repository_name": "oeis-a401248-first-two-dense-divisor-block-minimum",
+    "source": {
+      "bytes": 17834,
+      "sha256": "91b57bc9e70f18b7d4709f51d41be2f2d0d9ea14617368109fb8572bb75a4ab0",
+      "url": "/api/v1/collected-papers/oeis-a401248-first-two-dense-divisor-block-minimum/files/source?version=3"
+    },
+    "title": "Complete-fibre extension of Xausa's endpoint minima (2026): OEIS A401248, Formulas, Conjectures 1 and 2 (October 28, 2026)",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-23T01:02:41.326004386Z",
+        "revision": "3",
+        "version": 3
+      }
+    ],
+    "work": "oeis-a401248-first-two-dense-divisor-block-minimum"
+  }
+}

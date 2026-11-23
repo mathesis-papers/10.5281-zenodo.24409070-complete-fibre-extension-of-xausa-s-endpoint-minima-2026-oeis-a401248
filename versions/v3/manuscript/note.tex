@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Complete-fibre extension of Xausa's endpoint minima: OEIS A401248, Formulas, Conjectures 1 and 2 (October 28, 2026)},pdfauthor={Haobo Ma; Wenlin Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Div}{\mathcal D}
+\newcommand{\vp}{\nu_2}
+\title{Complete-fibre extension of Xausa's endpoint minima (2026):\\
+OEIS A401248, Formulas, Conjectures 1 and 2\\
+(October 28, 2026)}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{November 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Omar E. Pol's OEIS A401248 (Formulas, Conjectures 1 and 2,
+October 28, 2026), we extend the endpoint-minimum theorem of Xausa and
+Claude AI (October 28, 2026)~\cite{xausa} to complete dense-factor
+fibres, strengthening Hriday Rungta's divisor-block identities
+(2026)~\cite{pol-row,pol-max}. For every real $t\geq1$
+and positive integer $n$, let $u$ be the largest divisor of $n$ whose
+consecutive divisors have ratio at most $t$. Each maximal $t$-dense
+block of divisors of $n$ is a disjoint union of complete copies of
+$\Div(u)$, scaled by divisors of $n/u$. Thus every block length is a
+positive multiple of $\tau(u)$, and the first and last lengths equal
+$\tau(u)$. The proof uses the classical dense/rough divisor decomposition
+and an elementary argument that a dense copy cannot cross a block boundary.
+\end{abstract}
+
+\section{The question and its arithmetic setting}
+For $n\geq1$, write
+\[
+ \Div(n)=\{1=d_1<d_2<\cdots<d_{\tau(n)}=n\}.
+\]
+Fix a real $t\geq1$. Cut this list precisely at the pairs satisfying
+$d_{i+1}>t d_i$. Denote the resulting nonempty, maximal contiguous
+blocks by $B_1,\ldots,B_r$, and put $T_t(n,k)=|B_k|$.
+Equality at the threshold stays within a block. In particular, $n=1$
+has one block, $\{1\}$.
+
+The triangle A384222 records $T_2(n,k)$. The sequence A401248 records
+the minimum~\cite{pol-min,pol-row},
+\[
+ a(n)=\min_{1\leq k\leq r}T_2(n,k).
+\]
+Pol's two formula conjectures, dated October 28, 2026, are
+\begin{equation}\label{eq:posed}
+ \begin{aligned}
+ a(n)&=\mathrm{A384222}(n,1),\\
+ a(n)&=\mathrm{A384222}(n,\mathrm{A237271}(n)).
+ \end{aligned}
+\end{equation}
+We prove the endpoint minimum statement for all $t\geq1$; the second
+formula in~\eqref{eq:posed} also uses the established divisor-pair
+characterization of A237271, explained in Section~\ref{sec:consequences}.
+
+Xausa and Claude AI~\cite[Theorem 2 and Corollary 7]{xausa} prove the
+endpoint minima for every real threshold $K\geq2$, including the
+odd-divisor minima in A401249. Their PDF is dated October 28, 2026;
+the link and a shorter argument are preserved in the OEIS edit history,
+although subsequently removed from the entry. Our complete-fibre
+partition strengthens the endpoint inequality to divisibility of every
+block length, with a self-contained proof for all real $t\geq1$.
+
+The underlying dense/rough factorization is classical. Tenenbaum's
+consecutive-divisor ratio formula~\cite[Lemma 2.2]{tenenbaum} and
+Weingartner's dense-divisor characterization and decomposition
+\cite[pp.~2--3 and Lemma 3]{weingartner} supply its usual prime-prefix
+description. We give a self-contained construction below. Rungta's
+proof in A384222 (Comments, October 20, 2026) establishes the palindrome
+of block lengths and its binary-fibre formula; his earlier proof in
+A400194 (Formulas, October 12, 2026) establishes the maximum-length
+formula~\cite{pol-row,pol-max}. The dense-factor method keeps the
+\emph{entire divisor set of the dense factor}, not just its powers of
+$2$, within a block. Keeping all of these copies exhibits a partition
+into complete fibres, yielding the minimum and divisibility together.
+The complete-fibre partition strengthens these identities by giving
+divisibility and endpoint minima for every real threshold $t\geq1$.
+The formal statements at threshold two are specified in the final section.
+
+\section{A dense divisor in every block}
+Call a positive integer $u$ \emph{$t$-dense} if consecutive elements of
+$\Div(u)$ have ratio at most $t$. The singleton $\Div(1)$ satisfies
+this condition.
+
+\begin{lemma}\label{lem:enlarge}
+For $t\geq1$, $u$ is $t$-dense if and only if, for every real
+$x$ with $1\leq x<u$, there exists $d\mid u$ such that
+$x<d\leq t x$. If $u$ is $t$-dense and $p\geq2$ is an integer with
+$p\leq t u$, then $up$ is $t$-dense.
+\end{lemma}
+\begin{proof}
+If $u$ is $t$-dense, let $d$ be its least divisor exceeding $x$ and
+let $c$ be the preceding divisor. Then $c\leq x$ and $d\leq t c\leq t x$.
+Conversely, apply the interval condition with $x=c$ for each nonfinal
+divisor $c$ of $u$; the next divisor is at most the divisor supplied by
+that condition. This also covers $u=1$, when both requirements are vacuous.
+
+Now let $1\leq x<up$. If $x<u$, use a divisor of $u$ from the
+interval condition; it also divides $up$. If $u\leq x<p$, use $p$,
+since $x<p\leq t u\leq t x$. In the remaining case $x\geq u$
+and $x\geq p$, we have $1\leq x/p<u$. Choose $d\mid u$ with
+$x/p<d\leq t x/p$. Then $pd\mid up$ and $x<pd\leq t x$.
+The interval condition proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $n\geq1$ and $t\geq1$. Let $u$ be the largest $t$-dense divisor
+of $n$, and put $v=n/u$. Then $\gcd(u,v)=1$, and every prime divisor
+of $v$ exceeds $t u$. Each maximal $t$-dense block of $\Div(n)$ is a
+disjoint union of sets
+\begin{equation}\label{eq:fibres}
+ b\Div(u)=\{ba:a\mid u\},\qquad b\mid v.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:main}
+ \tau(u)\mid T_t(n,k),\qquad
+ T_t(n,1)=T_t(n,r)=\min_k T_t(n,k)=\tau(u).
+\end{equation}
+\end{theorem}
+\begin{proof}
+There is at least one $t$-dense divisor of $n$, namely $1$, so $u$
+exists. If a prime $p\mid v$ satisfied $p\leq t u$,
+Lemma~\ref{lem:enlarge} would make $up$ a larger $t$-dense divisor of
+$n$, a contradiction. Hence $p>t u$ for every prime $p\mid v$.
+A prime dividing both $u$ and $v$ would satisfy $p\leq u\leq t u$,
+so $\gcd(u,v)=1$.
+
+Unique prime factorization now writes every divisor $d$ of $n$ uniquely
+as $d=ab$ with $a\mid u$ and $b\mid v$. Equivalently,
+$a=\gcd(d,u)$ and $b=\gcd(d,v)$. Thus~\eqref{eq:fibres} partitions
+$\Div(n)$ into disjoint sets, each of cardinality $\tau(u)$.
+
+Each set $b\Div(u)$ lies in a single maximal block. Indeed, for two
+consecutive members $ba<ba'$ of this set, $ba'\leq t ba$.
+If a block boundary occurred between them, its consecutive full-list
+divisors $c<e$ would satisfy
+\[
+ ba\leq c<e\leq ba',\qquad e>t c.
+\]
+But $e\leq ba'\leq t ba\leq t c$, a contradiction. Following the
+successive members connects the whole set. Every block is therefore
+a union of complete fibres, proving its positive-multiple bound.
+
+The divisors of $u$ form the first block. They are connected and lie
+in $[1,u]$. Every other divisor $ab$ has $b>1$, and hence contains
+a prime factor of $v$ exceeding $t u$; in particular $ab>t u$.
+There is thus a strict separating gap after $u$, unless $u=n$.
+It follows that $B_1=\Div(u)$ and $T_t(n,1)=\tau(u)$.
+
+Finally $d\mapsto n/d$ reverses $\Div(n)$ and preserves each adjacent
+ratio: $(n/c)/(n/e)=e/c$. It therefore takes $B_k$ bijectively to
+$B_{r+1-k}$. The last block has the same size as the first, giving all
+of~\eqref{eq:main}. When $n=1$ or $t=1$, the same argument applies
+without a separate exception.
+\end{proof}
+
+For example, $n=70$ and $t=2$ have $u=2$, $v=35$. The fibres are
+$\{1,2\}$, $\{5,10\}$, $\{7,14\}$ and $\{35,70\}$; the middle
+two join into one block. Thus the block lengths are $(2,4,2)$.
+For $n=15$ they are $(1,2,1)$, so interior blocks need not attain the
+minimum. This is an illustration, not an additional conjecture of Pol.
+
+\begin{corollary}[Block counts and weighted sums]\label{cor:weights}
+Under Theorem~\ref{thm:main}, let
+$C_k=\{b\mid v:b\Div(u)\subseteq B_k\}$. These sets partition $\Div(v)$.
+For each integer $s\geq0$,
+\[
+ \sum_{d\in B_k}d^s=\sigma_s(u)\sum_{b\in C_k}b^s,
+ \qquad \sigma_s(u)=\sum_{a\mid u}a^s.
+\]
+In particular, $\gcd_k T_t(n,k)=\tau(u)$, $r\leq\tau(v)$,
+and the first block minimizes each weighted sum, with value $\sigma_s(u)$.
+\end{corollary}
+\begin{proof}
+Sum $(ab)^s$ over the disjoint fibres. Each $C_k$ is nonempty and
+$b^s\geq1$, while $C_1=\{1\}$. For $s=0$ all lengths are multiples
+of $\tau(u)$ and the first equals $\tau(u)$; their greatest common
+divisor is therefore $\tau(u)$. A partition of $\Div(v)$ into
+nonempty sets has at most $\tau(v)$ parts.
+\end{proof}
+
+\section{The companion statements}\label{sec:consequences}
+Taking $t=2$ in Theorem~\ref{thm:main} proves the first conjecture
+in~\eqref{eq:posed}. The last-block minimum gives the second one after
+identifying the last index. Here is the precise numerical characterization
+of A237271 used for that purpose~\cite{pol-count,deepmind}:
+\begin{equation}\label{eq:count}
+ R(n)=1+\#\{i<\tau(n):d_{i+1}\text{ is odd and }d_{i+1}\geq2d_i\}.
+\end{equation}
+Hoft's corresponding-part theorem identifies the geometric part count
+with the number of divisor blocks~\cite[Theorem 4 and its
+Corollary (c)]{hoft}; its PDF is dated June 27, 2025 and is linked from
+A384149 on January 11, 2026. We use this prior geometric correspondence
+and the published divisor-pair characterization, rather than deriving
+the geometric construction again.
+The equality between~\eqref{eq:count} and the number of blocks already
+appears in Google DeepMind's 2026 AlphaProof Nexus source
+\cite[\texttt{target\_theorem\_0}]{deepmind}. Its elementary reason is
+as follows. If a gap $d_{i+1}>2d_i$ had even upper endpoint, then
+$d_{i+1}/2$ would be a divisor strictly between the two endpoints.
+Thus every gap has odd upper endpoint. Conversely, an odd upper
+endpoint satisfying $d_{i+1}\geq2d_i$ cannot equal $2d_i$,
+so it is a strict gap. The count in~\eqref{eq:count} is exactly the
+number of cuts, and $R(n)=r$. Under this published characterization
+$R(n)=\mathrm{A237271}(n)$, proving the second formula.
+
+\paragraph{Corollary (Symmetry and binary fibres).}
+The same argument recovers the two row statements already proved by
+Rungta~\cite{pol-row}. First,
+\begin{equation}\label{eq:palindrome}
+ T_2(n,k)=T_2(n,r+1-k),\qquad \sum_{k=1}^{r}T_2(n,k)=\tau(n).
+\end{equation}
+The bijection at the end of Theorem~\ref{thm:main} proves the first
+identity, and the blocks partition $\Div(n)$, proving the second.
+
+Second, write $n=2^e m$ with $m$ odd. For each $d\mid m$, all the
+$e+1$ divisors $d,2d,\ldots,2^e d$ belong to one block: adjacent
+members have ratio $2$, so the boundary argument used for
+\eqref{eq:fibres} applies. These binary fibres partition $\Div(n)$.
+If $O(n,k)$ denotes the number of odd divisors in block $k$, then
+\begin{equation}\label{eq:binary}
+ T_2(n,k)=(e+1)O(n,k).
+\end{equation}
+By the definitions of A384225, A401249 and A400195, this gives
+\[
+ \begin{split}
+ \mathrm{A401248}(n)&=\mathrm{A001511}(n)\,\mathrm{A401249}(n),\\
+ \mathrm{A400194}(n)&=\mathrm{A001511}(n)\,\mathrm{A400195}(n),
+ \end{split}
+\]
+where $\mathrm{A001511}(n)=e+1$. The maximum identity and the
+row identity are prior results of Rungta; taking the minimum is the
+corresponding immediate consequence. Summing the same binary fibres also
+gives the sum identity in A384149 (Rungta, October 23, 2026): if $S(n,k)$
+is the sum of divisors in block $k$ and $U(n,k)$ is the sum of its odd
+divisors, then
+\[
+ S(n,k)=(2^{e+1}-1)U(n,k),
+\]
+because $d+2d+\cdots+2^e d=(2^{e+1}-1)d$ for every odd root $d$.
+No priority claim is attached to these deductions.
+
+Moreover, division of the endpoint inequalities by $e+1>0$ gives
+\[
+ \mathrm{A401249}(n)=\mathrm{A384225}(n,1)
+ =\mathrm{A384225}(n,\mathrm{A237271}(n)).
+\]
+These are the two formula conjectures in A401249 (October 28, 2026).
+The binary-fibre formula also proves Conjecture 2 of A384225
+(October 13, 2026) and the ratio conjecture in A400195~\cite{pol-odd}.
+
+\begin{corollary}[Odd minima and block starts]\label{cor:starts}
+At threshold two, write $n=2^e m$ with $m$ odd. Then
+\[
+ \min_k O(n,k)=O(n,1)=O(n,r)=\frac{\tau(u)}{e+1}.
+\]
+For odd $n$ both endpoint minima are one. The ordered block starts
+are exactly row $n$ of A379288~\cite{starts}; hence its Conjecture 2
+(Comments, June 26, 2025) holds. The number of blocks is at most
+$\tau(m)$, as in Sloane's bound in A237271 (Formulas, January 19, 2021).
+\end{corollary}
+\begin{proof}
+The binary-fibre identity and Theorem~\ref{thm:main} give the minima.
+If $n$ is odd, every divisor greater than one has least prime factor
+at least three, so no such divisor is $2$-dense and $u=1$.
+For the block starts, A379288 retains an odd divisor $h$ precisely
+when no divisor $j$ of $n$ satisfies $j<h<2j$. The divisor $1$ is
+retained and starts the first block. An even divisor $h$ cannot start
+another block because $h/2$ also divides $n$. For odd $h>1$, let $c$
+be its actual predecessor. The retention condition is equivalent to
+$h\geq2c$, and oddness excludes equality; this is exactly the strict
+cut condition $h>2c$. Each block contains at least one odd divisor
+by~\eqref{eq:binary}; there are $\tau(m)$ in total.
+\end{proof}
+
+This also fixes the initial-term convention in A237271,
+Comments, Conjecture 3 (August 2, 2025), and A379288,
+Comments, Conjecture 3 (August 2, 2025): the block-start list is
+$\{1\}\cup\{d_{i+1}:d_{i+1}>2d_i\}$, in increasing order.
+The initial $1$ has no actual predecessor. Counting only actual
+predecessor pairs gives $r-1$, not $r$; equivalently, appending
+a predecessor $0$ includes the initial $1$ in the count.
+
+\begin{corollary}[Strictly close divisors]\label{cor:close}
+A379288, Comments, Conjecture 4 (February 22, 2026), holds:
+$n$ belongs to A005279 if and only if $\tau(m)>r$.
+\end{corollary}
+\begin{proof}
+A005279~\cite{close} asks for divisors $a<b<2a$. Such divisors lie in one block
+and have different odd parts, since two members of the same binary
+fibre have ratio a positive integral power of two. Thus that block
+has at least two odd divisors and $\tau(m)>r$.
+Conversely, this inequality forces a block to contain two binary
+fibres. Along the block there is an adjacent pair with distinct odd
+parts; its ratio is at most two but cannot equal two. This pair gives
+the required strict inequality.
+\end{proof}
+
+\begin{corollary}[Parity of the number of blocks]\label{cor:parity}
+For $t\geq1$, the number of blocks is odd if and only if there is
+a divisor $a\mid n$ with $a\leq n/a\leq t a$.
+Consequently A237271, Comments, Conjectures 4 and 5
+(October 21, 2025), hold: its values at $h^2$ and $h(2h-1)$ are odd
+for every integer $h\geq1$. Kitamura's 2026 proofs establish these
+two special cases~\cite{kitamura}.
+\end{corollary}
+\begin{proof}
+Complementation reverses the block order, so an odd number of
+blocks is equivalent to a block fixed by complementation. Such a
+block contains the central divisor when $n$ is a square. Otherwise
+it contains the two central consecutive divisors $c<d$, where
+$cd=n$, and they satisfy $d\leq t c$. This proves necessity, including
+the square case with $a=\sqrt n$. Conversely, the displayed pair
+$a,n/a$ cannot be separated by a strict gap, by the boundary argument
+in Theorem~\ref{thm:main}; the block containing them is fixed by
+complementation. For squares take $a=h$. For $n=h(2h-1)$ take
+$a=h$, since $h\leq2h-1\leq2h$ for $h\geq1$.
+\end{proof}
+
+H\"oft's formula in A237271 (Formulas, December 26, 2016),
+$r(p^j)=j+1$ for odd primes $p$, follows because consecutive
+divisors of $p^j$ have ratio $p>2$. Each positive block count occurs
+infinitely often by varying the odd prime. A single block is
+equivalent to $n$ being $2$-dense, directly from the definition.
+
+\section{Coverage and supporting calculations}
+\begingroup\small
+\begin{longtable}{@{}p{.30\textwidth}p{.65\textwidth}@{}}
+\toprule
+Source item & Coverage\\
+\midrule
+A401248, Formulas, Conjectures 1 and 2 (Oct.~28, 2026)
+& Reproved; prior proof by Xausa and Claude AI (Oct.~28, 2026):
+both endpoint minima. Theorem~\ref{thm:main} adds complete-fibre
+divisibility, with the established geometric identification of the last index.\\[3pt]
+A384222, Comments, Conjecture 1
+& Reproved; prior proof by Hriday Rungta (Oct.~20, 2026):
+palindromic composition~\eqref{eq:palindrome}.\\[3pt]
+A384222, Formulas, Conjecture 2
+& Reproved; prior proof by Rungta (Oct.~20, 2026):
+binary-fibre identity~\eqref{eq:binary}.\\[3pt]
+A400194, Formulas
+& Reproved; prior proof by Rungta (Oct.~12, 2026): the maximum version
+of~\eqref{eq:binary}.\\[3pt]
+A237271, Comments, Conjecture 2
+& Prior proofs cited: Hoft's geometric correspondence (2025; linked
+2026) and Google DeepMind (2026); the divisor-pair gap proof is given above.\\[3pt]
+A384149, Formulas
+& Reproved; prior proof by Rungta (Oct.~23, 2026): the sum version of
+the binary-fibre identity.\\[3pt]
+A401249, Formulas, Conjectures 1 and 2
+& Reproved; prior proof by Xausa and Claude AI (Oct.~28, 2026):
+minimum odd-divisor counts occur at both endpoints.\\[3pt]
+A384225, Formulas, Conjecture 2; A400195, Formulas
+& Reproved; prior proof by Rungta (2026), through the row and
+maximum binary-fibre identities.\\[3pt]
+A379288, Comments, Conjecture 2 (June 26, 2025)
+& Proved: the retained odd divisors are exactly the block starts,
+Corollary~\ref{cor:starts}.\\[3pt]
+A379288, Comments, Conjecture 1; A237271, Comments, Conjecture 1
+& Reproved; prior proof by H\"oft (January 9, 2025, A379288): the
+number of retained odd divisors equals the geometric part count.\\[3pt]
+A237271 and A379288, Comments, Conjecture 3 (Aug.~2, 2025)
+& Boundary convention clarified: include the initial $1$; counting
+actual predecessor pairs alone gives $r-1$.\\[3pt]
+A379288, Comments, Conjecture 4 (Feb.~22, 2026)
+& Proved: strictly close divisors exist exactly when
+$\tau(m)>r$, Corollary~\ref{cor:close}.\\[3pt]
+A237271, Comments, Conjectures 4 and 5 (Oct.~21, 2025)
+& Reproved; prior proofs by Kitamura (August 13, 2026): squares and
+hexagonal numbers have odd block count, Corollary~\ref{cor:parity}.\\[3pt]
+A237271, Formulas, odd-prime-power formula (Dec.~26, 2016);
+odd-divisor bound (Jan.~19, 2021)
+& Reproved; prior proofs cited: H\"oft (2016), Sloane (2021).\\[3pt]
+General $t\geq1$; $\tau(u)\mid T_t(n,k)$
+& Not posed; proved in Theorem~\ref{thm:main}.\\[3pt]
+Weighted sums, greatest common divisor and general parity criterion
+& Not posed; proved in Corollaries~\ref{cor:weights} and~\ref{cor:parity}.\\[3pt]
+A384225, Comments, Conjecture 1; A280940, Comments, conjecture;
+A401249, Comments, geometric conjecture
+& Not covered: the claimed individual subpart-count identification
+requires a geometric bijection.\\[3pt]
+A237271, Comments, Carmichael observation
+& Not covered: the observation concerns Carmichael numbers, not
+the square or hexagonal specializations.\\
+\bottomrule
+\end{longtable}
+\endgroup
+The conjectured identification of A384225 with the geometric triangle
+A280940, and the corresponding geometric statement in A401249, are not
+covered. Identities involving unrelated cross-referenced sequences
+are also outside the proof scope.
+The geometric-to-divisor characterization is used as stated in
+A237271 and the cited formal source.
+
+\paragraph{Formal statements and finite checks.}
+In the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMinimum.lean}{minimum-block Lean source},
+\texttt{result} states the unrestricted first-block inequality for
+every positive integer; \nolinkurl{block_card_ge_of_dense_factor}
+gives the dense-copy lower bound for positive coprime factors, and
+\nolinkurl{first_block_min_of_dense_factor} adds the roughness
+condition. The pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlocksPalindrome.lean}{palindrome Lean source}
+contains \texttt{row\_palindrome} and \texttt{row\_sum}, the two
+claims in~\eqref{eq:palindrome}. In the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMaximum.lean}{maximum-block Lean source},
+\texttt{result} states the maximum binary-count formula for every
+positive integer, using the same actual blocks.
+Google DeepMind's \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/42f344cfa9d57154f36e6b9bef1f71760a438c54/APNOutputs/OEIS/oeis_a237271_conjecture_2.lean}{pinned Lean file}
+proves \texttt{target\_theorem\_0}: equality of two arithmetically
+defined counts; it does not define the geometric symmetric representation.
+Kitamura's \href{https://github.com/KitaKen1/oeis-a237271-square-hexagonal-parity/blob/430c09114d4ad3a3a2654b9816c8bfdc3cdf38de/lean4web/OeisA237271ParityLean4Web.lean}{pinned standalone Lean file}
+has \nolinkurl{OeisA237271.conjecture_4} and
+\nolinkurl{OeisA237271.conjecture_5} for the two arithmetic parity
+specializations. The general real-threshold, complete-fibre,
+weighted-sum and parity criteria have the written proofs given here.
+The accompanying \texttt{verify.py} uses exact integer arithmetic to
+check fibre partitions, endpoint minima, palindrome, divisibility,
+binary-fibre counts, weighted sums for $s=0,1,2$, block starts,
+the strict-close-divisor equivalence and parity for
+$1\leq n\leq10000$ and rational thresholds
+$1,3/2,2,5/2,3,5$. These finite calculations support the examples;
+the proofs above establish the unbounded statements.
+
+\begin{thebibliography}{99}\small
+\bibitem{pol-min} O. E. Pol, OEIS A401248, \emph{Minimum number of terms
+in a 2-dense sublist of divisors of n}; Formulas, Conjectures 1 and 2,
+October 28, 2026. \url{https://oeis.org/A401248}.
+\bibitem{xausa} P. Xausa and Claude AI, \emph{Minimal 2-dense sublists
+of divisors: A401248 and A401249}, October 28, 2026, Theorem 2,
+Lemmas 4--6 and Corollary 7.
+\url{https://oeis.org/A401248/a401248.pdf}.
+Authorship and the original link are recorded in the
+\href{https://oeis.org/history?seq=A401248}{A401248 edit history},
+versions 29--35 (October 28--29, 2026).
+\bibitem{pol-row} O. E. Pol, OEIS A384222, \emph{Irregular triangle
+read by rows: T(n,k) is the length of the k-th 2-dense sublist of
+divisors of n}; proofs by H. Rungta in Comments, October 20, 2026.
+\url{https://oeis.org/A384222}.
+\bibitem{pol-count} O. E. Pol, OEIS A237271, \emph{Number of parts in
+the symmetric representation of sigma(n)}; Comments, Conjecture 2,
+July 31, 2025, and Python divisor-pair formula, P. Luschny,
+August 5, 2025. \url{https://oeis.org/A237271}.
+\bibitem{hoft} H. F. W. H\"oft, \emph{The Mean of Two Symmetric
+2-Densely Aggregated Compositions of n Equals the Associated Part
+of SRS(n)}, June 27, 2025, Theorem 4 and following Corollary (c).
+Linked from OEIS A384149 on January 11, 2026; the A384149 Formulas
+also contain H. Rungta's binary-fibre sum proof, October 23, 2026.
+\url{https://oeis.org/A384149/a384149.pdf}.
+\bibitem{pol-max} O. E. Pol, OEIS A400194, \emph{Maximum number of terms
+in a 2-dense sublist of divisors of n}; proof by H. Rungta in Formulas,
+October 12, 2026. \url{https://oeis.org/A400194}.
+\bibitem{pol-odd} O. E. Pol, OEIS A384225 (Formulas, Conjecture 2,
+October 13, 2026), A401249 (Formulas, Conjectures 1 and 2, October 28,
+2026), A400195 (Formulas), and A280940 (Comments, conjecture,
+January 13, 2026). \url{https://oeis.org/A384225};
+\url{https://oeis.org/A401249}; \url{https://oeis.org/A400195};
+\url{https://oeis.org/A280940}.
+\bibitem{starts} O. E. Pol, OEIS A379288, \emph{Irregular triangle
+read by rows in which row n lists the odd divisors of n excluding
+odd divisors e for which there exists another divisor j with
+j < e < 2*j}; Comments, H. F. W. H\"oft's proof, January 9, 2025;
+Conjectures 2--4, June 26, 2025--February 22, 2026.
+\url{https://oeis.org/A379288}.
+\bibitem{close} OEIS A005279, \emph{Numbers having divisors d, e
+with d < e < 2*d}, Name. \url{https://oeis.org/A005279}.
+\bibitem{kitamura} K. Kitamura, \emph{Lean-checked parity results
+for OEIS A237271}, August 13, 2026, declarations
+\nolinkurl{OeisA237271.conjecture_4} and
+\nolinkurl{OeisA237271.conjecture_5}.
+\href{https://github.com/KitaKen1/oeis-a237271-square-hexagonal-parity/blob/430c09114d4ad3a3a2654b9816c8bfdc3cdf38de/lean4web/OeisA237271ParityLean4Web.lean}{Pinned Lean source}.
+\bibitem{tenenbaum} G. Tenenbaum, \emph{Sur un probl\`eme de crible et
+ses applications}, Ann. Sci. \'Ec. Norm. Sup. (4) \textbf{19} (1986),
+1--30, Lemma 2.2. \url{https://doi.org/10.24033/asens.1502}.
+\bibitem{weingartner} A. Weingartner, \emph{Practical numbers and
+the distribution of divisors}, Q. J. Math. \textbf{66} (2015), 743--758;
+\href{https://arxiv.org/abs/1405.2585v3}{arXiv:1405.2585v3},
+pp.~2--3 and Lemma 3. \url{https://doi.org/10.1093/qmath/hav006}.
+\bibitem{deepmind} Google DeepMind, \emph{AlphaProof Nexus: A237271
+Conjecture 2}, 2026, definitions \texttt{a},
+\texttt{num\_2\_dense\_sublists} and theorem
+\texttt{target\_theorem\_0}, source revision
+\nolinkurl{42f344cfa9d57154f36e6b9bef1f71760a438c54}.
+\href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/42f344cfa9d57154f36e6b9bef1f71760a438c54/APNOutputs/OEIS/oeis_a237271_conjecture_2.lean}{Pinned Lean source}.
+\end{thebibliography}
+\noindent\small\copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+OEIS entries and attributed comments are cited scientific sources.
+\end{document}

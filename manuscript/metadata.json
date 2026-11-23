@@ -1,0 +1,19 @@
+{
+  "id": "oeis-a401248-first-two-dense-divisor-block-minimum",
+  "revision": 3,
+  "problem_ids": [
+    "oeis-a401248-first-two-dense-divisor-block-minimum",
+    "oeis-a384222-two-dense-divisor-blocks-palindrome",
+    "oeis-a400194-two-dense-divisor-block-maximum"
+  ],
+  "topic": "Complete divisor fibres, endpoint minima, weighted sums and block-count parity",
+  "title": "Complete-fibre extension of Xausa's endpoint minima (2026): OEIS A401248, Formulas, Conjectures 1 and 2 (October 28, 2026)",
+  "creators": [
+    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "For Omar E. Pol's OEIS A401248 (Formulas, Conjectures 1 and 2, October 28, 2026), we extend the endpoint-minimum theorem of Xausa and Claude AI (October 28, 2026) to complete dense-factor fibres, strengthening Hriday Rungta's divisor-block identities (2026). For every real t >= 1 and positive integer n, let u be the largest divisor of n whose consecutive divisors have ratio at most t. Each maximal t-dense block of divisors of n is a disjoint union of complete copies of D(u), scaled by divisors of n/u. Thus every block length is a positive multiple of tau(u), and the first and last lengths equal tau(u). The proof uses the classical dense/rough divisor decomposition and an elementary argument that a dense copy cannot cross a block boundary.",
+  "summary": "A complete-fibre extension of the endpoint minima previously proved by Xausa and Claude AI (2026), giving real-threshold block-length divisibility, weighted sums and proved sibling corollaries, with precise written, Lean-declaration and finite-check scopes.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMinimum.lean"
+}

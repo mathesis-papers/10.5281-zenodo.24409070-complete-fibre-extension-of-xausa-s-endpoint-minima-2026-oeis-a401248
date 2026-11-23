@@ -1,0 +1,11 @@
+{
+  "schema": "mathesis.materials.v1",
+  "work": "oeis-a401248-first-two-dense-divisor-block-minimum",
+  "version": 3,
+  "repository_url": "https://github.com/mathesis-papers/oeis-a401248-first-two-dense-divisor-block-minimum",
+  "site_url": "https://papers.trureturing.org/oeis-a401248-first-two-dense-divisor-block-minimum/",
+  "doi": null,
+  "reading": {},
+  "slides": [],
+  "visualizations": []
+}
