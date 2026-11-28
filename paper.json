@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24409070",
     "current_version": 3,
     "doi": "10.5281/zenodo.24409071",
+    "kind": "note",
     "lean_source": {
       "revision": "b0f7c01b01511ea00428c1b6edad5dd2b372eaf8",
       "url": "https://github.com/the-omega-institute/trureturing/blob/b0f7c01b01511ea00428c1b6edad5dd2b372eaf8/D5/S3/Factorization/TwoDenseDivisorBlockMinimum.lean"
@@ -55,10 +56,12 @@
     "title": "Complete-fibre extension of Xausa's endpoint minima (2026): OEIS A401248, Formulas, Conjectures 1 and 2 (October 28, 2026)",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-23T01:02:41.326004386Z",
         "revision": "3",
-        "version": 3
+        "version": 3,
+        "version_label": null
       }
     ],
     "work": "oeis-a401248-first-two-dense-divisor-block-minimum"
